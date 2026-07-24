@@ -1,0 +1,86 @@
+{
+  "home": {
+    "title": "黑苹果引导配置收集与下发平台",
+    "subtitle": "查找、提交、管理 macOS 引导配置。支持 Intel & AMD 平台。",
+    "browseAll": "浏览全部配置",
+    "selectHardware": "选择你的硬件"
+  },
+  "nav": {
+    "home": "首页",
+    "browse": "查找主板",
+    "igpuBrowse": "查找核显",
+    "submit": "提交配置",
+    "admin": "管理后台",
+    "login": "登录",
+    "logout": "登出",
+    "mySubmissions": "我的提交"
+  },
+  "selector": {
+    "platform": "平台",
+    "vendor": "主板厂商",
+    "chipset": "芯片组",
+    "cpu": "CPU",
+    "igpu": "核显",
+    "dgpu": "独显",
+    "audio": "声卡",
+    "disk": "硬盘",
+    "osVersion": "支持系统版本",
+    "specialDevices": "特殊设备",
+    "selectPlaceholder": "请选择...",
+    "manualInput": "手动输入",
+    "addDevice": "添加设备",
+    "findConfig": "寻找你的黑苹果配置",
+    "all": "全部",
+    "unknown": "全部"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "loginBtn": "登录",
+    "registerBtn": "注册",
+    "noAccount": "没有账号？",
+    "hasAccount": "已有账号？",
+    "registerDisabled": "注册功能暂未开放"
+  },
+  "submit": {
+    "title": "提交 EFI 配置",
+    "step1": "硬件信息",
+    "step2": "上传文件",
+    "step3": "预览确认",
+    "dragDrop": "拖放文件到此处或点击上传",
+    "configHint": "上传 config.plist (最大 2MB)",
+    "efiHint": "上传 EFI.zip (最大 25MB)",
+    "reviewNote": "提交后将由管理员审核后公开",
+    "submitBtn": "提交审核",
+    "parsedFields": "解析到的硬件信息",
+    "noLoginNote": "无需登录即可提交，将以匿名身份记录",
+    "turnstileRequired": "请完成验证码"
+  },
+  "submission": {
+    "pending": "审核中",
+    "approved": "已通过",
+    "rejected": "已拒绝"
+  },
+  "config": {
+    "noMatch": "没有找到匹配的配置",
+    "copy": "复制 plist",
+    "download": "下载 plist",
+    "copied": "已复制",
+    "generatedPlist": "生成的 config.plist"
+  },
+  "admin": {
+    "dashboard": "仪表板",
+    "submissions": "审核管理",
+    "users": "用户管理",
+    "dataManager": "数据管理",
+    "import": "备份还原",
+    "export": "备份还原",
+    "exportJson": "导出 JSON"
+  },
+  "common": {
+    "loading": "加载中...",
+    "noData": "暂无数据"
+  }
+}

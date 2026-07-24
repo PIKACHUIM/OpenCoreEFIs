@@ -1,0 +1,86 @@
+{
+  "home": {
+    "title": "Hackintosh Bootloader Collection",
+    "subtitle": "Find, submit, and manage macOS bootloader configs. Intel & AMD supported.",
+    "browseAll": "Browse All Configs",
+    "selectHardware": "Select Your Hardware"
+  },
+  "nav": {
+    "home": "Home",
+    "browse": "Find MB",
+    "igpuBrowse": "Find iGPU",
+    "submit": "Submit Config",
+    "admin": "Admin",
+    "login": "Login",
+    "logout": "Logout",
+    "mySubmissions": "My Submissions"
+  },
+  "selector": {
+    "platform": "Platform",
+    "vendor": "Vendor",
+    "chipset": "Chipset",
+    "cpu": "CPU",
+    "igpu": "iGPU",
+    "dgpu": "dGPU",
+    "audio": "Audio",
+    "disk": "Disk",
+    "osVersion": "macOS Version",
+    "specialDevices": "Special Devices",
+    "selectPlaceholder": "Select...",
+    "manualInput": "Manual input",
+    "addDevice": "Add Device",
+    "findConfig": "Find Your Hackintosh Config",
+    "all": "All",
+    "unknown": "All"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "loginBtn": "Sign In",
+    "registerBtn": "Sign Up",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "registerDisabled": "Registration is currently disabled"
+  },
+  "submit": {
+    "title": "Submit EFI Config",
+    "step1": "Hardware Info",
+    "step2": "Upload Files",
+    "step3": "Preview & Confirm",
+    "dragDrop": "Drag & drop files here or click to upload",
+    "configHint": "Upload config.plist (max 2MB)",
+    "efiHint": "Upload EFI.zip (max 25MB)",
+    "reviewNote": "Your submission will be reviewed by an admin before going public",
+    "submitBtn": "Submit for Review",
+    "parsedFields": "Parsed Hardware Info",
+    "noLoginNote": "No login required — submit anonymously",
+    "turnstileRequired": "Please complete the CAPTCHA verification"
+  },
+  "submission": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "config": {
+    "noMatch": "No matching configs found",
+    "copy": "Copy plist",
+    "download": "Download plist",
+    "copied": "Copied",
+    "generatedPlist": "Generated config.plist"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "submissions": "Submissions",
+    "users": "Users",
+    "dataManager": "Data Manager",
+    "import": "Backup & Restore",
+    "export": "Backup & Restore",
+    "exportJson": "Export JSON"
+  },
+  "common": {
+    "loading": "Loading...",
+    "noData": "No data"
+  }
+}

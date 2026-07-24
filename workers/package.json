@@ -1,0 +1,30 @@
+{
+  "name": "hackintosh-bootloader-platform",
+  "version": "1.0.0",
+  "description": "Hackintosh Bootloader Collection & Distribution Platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:test": "wrangler dev -c wrangler.test.jsonc",
+    "deploy": "wrangler deploy",
+    "deploy:test": "wrangler deploy -c wrangler.test.jsonc",
+    "build-seed": "node scripts/build-seed.mjs",
+    "db:init": "wrangler d1 execute opencore-data --remote --file=db/schema.sql",
+    "db:seed": "wrangler d1 execute opencore-data --remote --file=db/seed.sql",
+    "db:setup": "npm run db:init && npm run db:seed",
+    "types": "wrangler types",
+    "format": "prettier --write src/"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.113.0"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.0.0",
+    "fflate": "^0.8.2",
+    "hono": "^4.7.0"
+  }
+}

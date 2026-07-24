@@ -1,0 +1,50 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "opencore-data",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-07-23",
+	"compatibility_flags": ["nodejs_compat"],
+
+	"assets": {
+		"directory": "./frontend/dist",
+		"not_found_handling": "single-page-application"
+	},
+
+	"vars": {
+		"SITE_TITLE": "Hackintosh Bootloader Collection",
+		"GITHUB_URL": "https://github.com/PIKACHUIM/OpenCoreEFIs",
+		"ALLOW_REGISTRATION": "true",
+
+		// ── Turnstile 验证码 ──
+		// Cloudflare Dashboard → Turnstile
+		"TURNSTILE_SITE_KEY": "",
+		"TURNSTILE_SECRET_KEY": "",
+
+		// ── Resend 邮件 ──
+		// resend.com → API Keys
+		"RESEND_API_KEY": "",
+		"RESEND_FROM": "Hackintosh Bootloader <noreply@example.com>",
+
+		// ── 管理员 ──
+		"ADMIN_EMAIL": "",
+		"ADMIN_PASSWORD": ""
+	},
+
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "opencore-data", "database_id": "724c5b0d-0c7e-4fb6-9068-68d943d360df" }
+	],
+
+	"r2_buckets": [
+		{ "bucket_name": "cfopencore-file", "binding": "R2" }
+	],
+
+	"kv_namespaces": [
+		{ "binding": "KV", "id": "f47cd8046dc345529555607071230697" }
+	],
+
+	"observability": { "enabled": true, "head_sampling_rate": 1 },
+
+	"routes": [
+		{ "pattern": "ocdata.524228.xyz/*", "zone_name": "524228.xyz" }
+	]
+}

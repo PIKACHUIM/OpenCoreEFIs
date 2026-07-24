@@ -1,0 +1,5 @@
+
+.codebuddy
+.idea
+workers/node_modules
+workers/wrangler.test.jsonc

@@ -29,6 +29,7 @@ HackintoshUI/
 ## EFI-Collection 统计
 
 | 平台 | 文件数 | 分类数 |
+
 |------|--------|--------|
 | Intel | 694 | 25 |
 | Laptop | 295 | 6 |
