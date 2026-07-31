@@ -12,6 +12,11 @@ const BUILTIN: Record<string, string[]> = {
   platform: ["Intel", "AMD"],
   osVersion: ["10.13 High Sierra", "10.14 Mojave", "10.15 Catalina", "11 Big Sur", "12 Monterey", "13 Ventura", "14 Sonoma", "15 Sequoia"],
   cpu: ["i3-12100", "i5-12400", "i5-13600K", "i7-12700K", "i7-13700K", "i9-12900K", "i9-13900K", "i9-14900K", "Ryzen 5 5600X", "Ryzen 7 5800X", "Ryzen 9 5950X", "Ryzen 9 7950X"],
+  vendor: ["ASUS", "Gigabyte", "ASRock", "MSI", "Lenovo", "Dell", "HP", "Intel", "Biostar", "Acer", "Huawei", "Xiaomi"],
+  chipset: ["Z490", "Z590", "Z690", "Z790", "B460", "B560", "B660", "B760", "H410", "H510", "H610", "X570", "B550", "B450", "A520", "X670", "B650"],
+  igpu: ["HD3000", "HD4000", "HD4600", "HD530", "HD630", "UHD630", "UHD730", "UHD770", "Vega 8", "Vega 11", "Radeon Graphics"],
+  dgpu: ["RX6600", "RX6600XT", "RX6800", "RX6800XT", "RX6900XT", "RX5700XT", "RX560", "RX580", "Vega 56", "Vega 64", "Radeon VII", "RX 7900 XTX"],
+  audio: ["ALC887", "ALC892", "ALC897", "ALC1220", "ALC1150", "ALC898", "ALC1200", "ALC282", "ALC283", "ALC298", "ALC255"],
   disk: ["Samsung 970 EVO Plus", "Samsung 980 Pro", "Samsung 990 Pro", "WD Black SN850X", "WD Blue SN570", "Crucial P5 Plus", "Kingston KC3000", "Intel 660p"],
 };
 

@@ -87,31 +87,155 @@ function generateSeedSql() {
   const vendors_data = ["ASUS", "Gigabyte", "ASRock", "MSI", "Lenovo", "Dell", "HP", "Intel", "Biostar", "Acer", "Huawei", "Xiaomi"];
   vendors_data.forEach((v, i) => addPreset("vendor", v, v, i + 1));
 
-  // Common chipsets
+  // Common chipsets (expanded)
   const chipsets = [
     { v: "Z490", d: "Z490 (LGA1200)" }, { v: "Z590", d: "Z590 (LGA1200)" },
     { v: "Z690", d: "Z690 (LGA1700)" }, { v: "Z790", d: "Z790 (LGA1700)" },
     { v: "B460", d: "B460 (LGA1200)" }, { v: "B560", d: "B560 (LGA1200)" },
     { v: "B660", d: "B660 (LGA1700)" }, { v: "B760", d: "B760 (LGA1700)" },
     { v: "H410", d: "H410 (LGA1200)" }, { v: "H510", d: "H510 (LGA1200)" },
-    { v: "H610", d: "H610 (LGA1700)" },
+    { v: "H610", d: "H610 (LGA1700)" }, { v: "Q470", d: "Q470 (LGA1200)" },
+    { v: "Q570", d: "Q570 (LGA1200)" }, { v: "Z370", d: "Z370 (LGA1151)" },
+    { v: "Z390", d: "Z390 (LGA1151)" }, { v: "B360", d: "B360 (LGA1151)" },
+    { v: "B365", d: "B365 (LGA1151)" }, { v: "H370", d: "H370 (LGA1151)" },
+    { v: "Z270", d: "Z270 (LGA1151)" }, { v: "Z170", d: "Z170 (LGA1151)" },
     { v: "X570", d: "X570 (AM4)" }, { v: "B550", d: "B550 (AM4)" },
     { v: "B450", d: "B450 (AM4)" }, { v: "A520", d: "A520 (AM4)" },
-    { v: "X670", d: "X670 (AM5)" }, { v: "B650", d: "B650 (AM5)" },
+    { v: "X470", d: "X470 (AM4)" }, { v: "X370", d: "X370 (AM4)" },
+    { v: "B350", d: "B350 (AM4)" }, { v: "A320", d: "A320 (AM4)" },
+    { v: "X670", d: "X670 (AM5)" }, { v: "X670E", d: "X670E (AM5)" },
+    { v: "B650", d: "B650 (AM5)" }, { v: "B650E", d: "B650E (AM5)" },
+    { v: "A620", d: "A620 (AM5)" }, { v: "X870", d: "X870 (AM5)" },
   ];
   chipsets.forEach((c, i) => addPreset("chipset", c.v, c.d, i + 1));
 
-  // Common iGPUs
-  const igpus = ["HD3000", "HD4000", "HD4600", "HD530", "HD630", "UHD630", "UHD730", "UHD770", "Vega 8", "Vega 11", "Radeon Graphics"];
+  // Common iGPUs (expanded)
+  const igpus = [
+    "HD3000", "HD4000", "HD4600", "HD520", "HD530", "HD620", "HD630",
+    "UHD610", "UHD620", "UHD630", "UHD710", "UHD730", "UHD750", "UHD770",
+    "Iris Plus 655", "Iris Xe",
+    "Vega 3", "Vega 6", "Vega 8", "Vega 11", "Radeon Graphics (Vega)",
+    "Radeon 610M", "Radeon 660M", "Radeon 680M", "Radeon 780M",
+  ];
   igpus.forEach((g, i) => addPreset("igpu", g, g, i + 1));
 
-  // Common dGPUs
-  const dgpus = ["RX6800XT", "RX6900XT", "RX5700XT", "RX560", "RX580", "RX6600", "RX6600XT", "Vega 56", "Vega 64", "Radeon VII"];
-  dgpus.forEach((g, i) => addPreset("dgpu", g, g, i + 1));
+  // dGPU Vendors
+  ["Intel", "AMD", "NVIDIA", "Other"].forEach((v, i) => addPreset("dgpu_vendor", v, v, i + 1));
 
-  // Common audio codecs
-  const audios = ["ALC887", "ALC892", "ALC897", "ALC1220", "ALC1150", "ALC898", "ALC1200", "ALC282", "ALC283", "ALC298", "ALC255"];
-  audios.forEach((a, i) => addPreset("audio", a, a, i + 1));
+  // dGPU Series
+  const dgpu_series = [
+    "RX 400", "RX 500", "RX Vega", "Radeon VII",
+    "RX 5000", "RX 6000", "RX 7000", "RX 9000",
+    "GTX 700", "GTX 900", "GTX 10", "GTX 16",
+    "RTX 20", "RTX 30", "RTX 40", "RTX 50",
+    "Intel Arc A", "Intel Arc B",
+  ];
+  dgpu_series.forEach((s, i) => addPreset("dgpu_series", s, s, i + 1));
+
+  // Common dGPU Models
+  const dgpu_models = [
+    "RX 560", "RX 570", "RX 580", "RX 590",
+    "RX 5500 XT", "RX 5600 XT", "RX 5700 XT",
+    "RX 6600", "RX 6600 XT", "RX 6700 XT", "RX 6800", "RX 6800 XT", "RX 6900 XT", "RX 6950 XT",
+    "RX 7600", "RX 7700 XT", "RX 7800 XT", "RX 7900 XT", "RX 7900 XTX",
+    "Vega 56", "Vega 64", "Radeon VII",
+    "GT 710", "GT 730", "GT 1030",
+    "GTX 1050", "GTX 1050 Ti", "GTX 1060", "GTX 1070", "GTX 1070 Ti", "GTX 1080", "GTX 1080 Ti",
+    "GTX 1650", "GTX 1660", "GTX 1660 Super", "GTX 1660 Ti",
+    "RTX 2060", "RTX 2070", "RTX 2080", "RTX 2080 Ti",
+    "RTX 3050", "RTX 3060", "RTX 3060 Ti", "RTX 3070", "RTX 3080", "RTX 3090",
+    "RTX 4060", "RTX 4070", "RTX 4080", "RTX 4090",
+    "Intel Arc A380", "Intel Arc A750", "Intel Arc A770",
+  ];
+  dgpu_models.forEach((m, i) => addPreset("dgpu_model", m, m, i + 1));
+
+  // Audio Vendors
+  ["Realtek", "Intel", "AMD", "Creative", "C-Media", "USB DAC", "Other"].forEach((v, i) => addPreset("audio_vendor", v, v, i + 1));
+
+  // Audio Models
+  const audio_models = [
+    "ALC887", "ALC888", "ALC889", "ALC892", "ALC897", "ALC898",
+    "ALC1150", "ALC1200", "ALC1220", "ALC256", "ALC269",
+    "ALC280", "ALC282", "ALC283", "ALC285", "ALC286", "ALC287",
+    "ALC290", "ALC293", "ALC294", "ALC295", "ALC298", "ALC299",
+    "ALC662", "ALC668", "ALC671", "ALC889A",
+    "CX20632", "CX2072x", "CX8400",
+  ];
+  audio_models.forEach((a, i) => addPreset("audio_model", a, a, i + 1));
+
+  // Audio Type
+  addPreset("audio_type", "板载 PCI (Onboard)", "板载 PCI (Onboard)", 1);
+  addPreset("audio_type", "USB", "USB", 2);
+
+  // Disk Vendors
+  ["Samsung", "WD (Western Digital)", "Crucial", "Kingston", "Intel", "Seagate", "Toshiba", "SK Hynix", "Kioxia", "Sandisk", "ADATA", "HP", "Corsair"].forEach((v, i) => addPreset("disk_vendor", v, v, i + 1));
+
+  // Disk Models
+  const disk_models = [
+    "970 EVO", "970 EVO Plus", "980", "980 Pro", "990 Pro", "990 EVO Plus",
+    "PM981", "PM9A1", "PM9A3",
+    "Black SN770", "Black SN850", "Black SN850X", "Blue SN570", "Blue SN580",
+    "P3", "P3 Plus", "P5", "P5 Plus", "T500",
+    "KC3000", "NV2", "A2000",
+    "660p", "670p", "760p", "900p", "905p", "Optane",
+    "FireCuda 520", "FireCuda 530", "BarraCuda",
+    "P44 Pro", "PC801",
+    "EXCERIA G2", "EXCERIA Pro",
+    "XPG SX8200 Pro", "XPG GAMMIX S70",
+    "EX950", "FX900 Pro",
+  ];
+  disk_models.forEach((m, i) => addPreset("disk_model", m, m, i + 1));
+
+  // Disk Type
+  addPreset("disk_type", "NVMe", "NVMe", 1);
+  addPreset("disk_type", "SATA", "SATA", 2);
+
+  // Wired LAN (Ethernet)
+  const eth_list = [
+    "Intel I219-V", "Intel I219-LM", "Intel I225-V (2.5GbE)", "Intel I226-V (2.5GbE)",
+    "Intel I210", "Intel I211", "Intel I350",
+    "Realtek RTL8111", "Realtek RTL8111H", "Realtek RTL8125 (2.5GbE)", "Realtek RTL8126 (5GbE)",
+    "Realtek RTL8168", "Realtek RTL8100",
+    "Atheros Killer E2200", "Atheros Killer E2400", "Atheros Killer E2500",
+    "Atheros Killer E2600", "Atheros Killer E3000", "Atheros Killer E3100",
+    "Broadcom NetXtreme BCM57762", "Broadcom NetLink BCM57780",
+    "Marvell AQtion AQC107 (10GbE)", "Marvell AQtion AQC113 (10GbE)",
+  ];
+  eth_list.forEach((e, i) => addPreset("eth", e, e, i + 1));
+
+  // Wireless LAN
+  const wifi_list = [
+    "Intel AX200", "Intel AX201", "Intel AX210", "Intel AX211", "Intel AX411",
+    "Intel AC 7260", "Intel AC 7265", "Intel AC 8260", "Intel AC 8265", "Intel AC 9260", "Intel AC 9560",
+    "Intel BE200", "Intel BE201",
+    "Broadcom BCM94360CD", "Broadcom BCM94360CS2", "Broadcom BCM943602CS",
+    "Broadcom BCM94352Z", "Broadcom BCM94350ZAE",
+    "Broadcom BCM94331CD", "Broadcom BCM943224",
+    "Realtek RTL8821CE", "Realtek RTL8822CE", "Realtek RTL8852BE",
+    "Realtek RTL8822BE", "Realtek RTL8723BE",
+    "MediaTek MT7921", "MediaTek MT7922", "MediaTek MT7925",
+    "Qualcomm QCNFA765", "Qualcomm NFA725A",
+  ];
+  wifi_list.forEach((w, i) => addPreset("wifi", w, w, i + 1));
+
+  // USB Ethernet
+  const usb_eth_list = [
+    "Realtek RTL8152 (USB 100M)", "Realtek RTL8153 (USB 1GbE)", "Realtek RTL8156 (USB 2.5GbE)",
+    "ASIX AX88179 (USB 1GbE)", "ASIX AX88179A (USB 1GbE)",
+  ];
+  usb_eth_list.forEach((u, i) => addPreset("usb_eth", u, u, i + 1));
+
+  // Keyboard/Mouse Type
+  addPreset("kb_type", "USB", "USB", 1);
+  addPreset("kb_type", "PS2", "PS2", 2);
+  addPreset("kb_type", "Bluetooth", "Bluetooth", 3);
+  addPreset("kb_type", "Wireless 2.4G", "Wireless 2.4G", 4);
+
+  // Input Type
+  addPreset("input_type", "仅鼠标 (Mouse Only)", "仅鼠标 (Mouse Only)", 1);
+  addPreset("input_type", "触摸板 (Touchpad)", "触摸板 (Touchpad)", 2);
+  addPreset("input_type", "触摸屏 (Touch Screen)", "触摸屏 (Touch Screen)", 3);
+  addPreset("input_type", "指点杆 (TrackPoint)", "指点杆 (TrackPoint)", 4);
 
   const output = lines.join("\n");
   const outPath = join(ROOT, "db", "seed.sql");
