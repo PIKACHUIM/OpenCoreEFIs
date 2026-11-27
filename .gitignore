@@ -2,4 +2,5 @@
 .codebuddy
 .idea
 workers/node_modules
+workers/.wrangler
 workers/wrangler.test.jsonc

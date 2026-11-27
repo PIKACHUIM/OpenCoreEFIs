@@ -247,9 +247,14 @@ function generateSeedSql() {
 }
 
 function extractChipset(boardModel, generation) {
-  const match = boardModel.match(/\b([ZXBHAQ]\d{2,3})\b/i);
+  // 允许型号后缀字母（B650M / B760M / Z490M…）和紧凑写法（P8Z68V），
+  // 但前面不能紧跟字母，避免把 LGA1155 / LGA1700 误判成 A115 / A170；
+  // W 系列（W480/W580/W680）与 ASRock 的 AB350 简写也一并识别
+  const re = /(?:^|[^A-Za-z])([ZXBHAQW]\d{2,3})(?![0-9])/i;
+  const model = String(boardModel).replace(/\bAB(\d{3})\b/gi, 'B$1');
+  const match = model.match(re);
   if (match) return match[1].toUpperCase();
-  const genMatch = String(generation).match(/\b([ZXBHAQ]\d{2,3})\b/i);
+  const genMatch = String(generation).match(re);
   if (genMatch) return genMatch[1].toUpperCase();
   return "Unknown";
 }
