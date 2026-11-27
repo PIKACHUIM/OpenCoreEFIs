@@ -1214,6 +1214,26 @@
         "category": "AMD-Zen4-Ryzen7000",
         "type": "github",
         "addr": "DerMoha/Ryzentosh-7600X-B650-RX6900X"
+      },
+      "AMD-Gigabyte-B650MD3HP-R9-7950X-RX6650XT-ALC897-RTL8125__7950X-6650XT-B650M-Ha.plist": {
+        "name": "AMD-Gigabyte-B650MD3HP-R9-7950X-RX6650XT-ALC897-RTL8125__7950X-6650XT-B650M-Ha.plist",
+        "category": "AMD-Zen4-Ryzen7000",
+        "type": "github",
+        "addr": "akirakani-kei/7950X-6650XT-B650M-Hackintosh"
+      },
+      "AMD-ASRock-B650MPGRIPTIDE-R5-7600X-WX7100-ALC897-RTL8125-AX210__ASRock-B650M-AM5-OC-E.plist": {
+        "name": "AMD-ASRock-B650MPGRIPTIDE-R5-7600X-WX7100-ALC897-RTL8125-AX210__ASRock-B650M-AM5-OC-E.plist",
+        "category": "AMD-Zen4-Ryzen7000",
+        "type": "github",
+        "addr": "dippyshere/ASRock-B650M-AM5-OC-EFI"
+      }
+    },
+    "Zen5-Ryzen9000": {
+      "AMD-Colorful-COLORFIREB650M-R9-9900X-RX7800XT-ALC897-RTL8125-AX200__B650M-9900X-7800XT-.plist": {
+        "name": "AMD-Colorful-COLORFIREB650M-R9-9900X-RX7800XT-ALC897-RTL8125-AX200__B650M-9900X-7800XT-.plist",
+        "category": "AMD-Zen5-Ryzen9000",
+        "type": "github",
+        "addr": "KawaiiHachimi/B650M-9900X-7800XT-hackintosh"
       }
     }
   },
@@ -2471,6 +2491,24 @@
         "category": "Intel-13th-RaptorLake",
         "type": "github",
         "addr": "btjawa/Hackintosh-B660M-D4-i5-13600K"
+      },
+      "Intel-Gigabyte-Z790AEROG-I9-13900K-UHD770-W6600-ALC1220-I225-AX211__gigabyte-z790-aero-g-efi.plist": {
+        "name": "Intel-Gigabyte-Z790AEROG-I9-13900K-UHD770-W6600-ALC1220-I225-AX211__gigabyte-z790-aero-g-efi.plist",
+        "category": "Intel-13th-RaptorLake",
+        "type": "github",
+        "addr": "kilinrax/gigabyte-z790-aero-g-efi"
+      },
+      "Intel-ASUS-ROGSTRIXB760I-I7-13700K-UHD770-RX7900XT-ALC1220-I226-AX211__ROG-STRIX-B760-I-RX.plist": {
+        "name": "Intel-ASUS-ROGSTRIXB760I-I7-13700K-UHD770-RX7900XT-ALC1220-I226-AX211__ROG-STRIX-B760-I-RX.plist",
+        "category": "Intel-13th-RaptorLake",
+        "type": "github",
+        "addr": "leolivm/ROG-STRIX-B760-I-RX7900XT-EFI"
+      },
+      "Intel-MSI-B760MBOMBER-I5-13400F-RX6650XT-ALC897-RTL8125__b760m-13400f-hackin.plist": {
+        "name": "Intel-MSI-B760MBOMBER-I5-13400F-RX6650XT-ALC897-RTL8125__b760m-13400f-hackin.plist",
+        "category": "Intel-13th-RaptorLake",
+        "type": "github",
+        "addr": "mingyang2009/b760m-13400f-hackintosh-tahoe"
       }
     },
     "2nd-SandyBridge": {

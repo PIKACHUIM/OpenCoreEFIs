@@ -173,6 +173,46 @@ npm run deploy
 
 ---
 
+## 7.1 2026-11 全量校对记录（重要）
+
+这一轮把「机器批量生成」的 `Conf` 做了清洗，**结论与遗留问题如下**：
+
+### 已修正
+
+1. **占位符清零**：146 条 `igpu: "HD8000"` 全部改为 `""`（AMD 桌面无核显）。
+2. **CPU 污染**：`"AMD R5 3500X"`（147 条，其中 123 条在 Intel 主板上）按平台清空；其余统一写成 `AMD Ryzen 5 3500X` / `Intel Core i5-12400F` 规范格式。
+3. **声卡**：`"ALC885/ALC887/ALC892/ALC898/ALC1200"` 这类 ≥3 个 codec 的堆叠（225 条）按规则清空，或换成真实 plist 文件名里唯一出现的 codec。
+4. **网卡**：`"Intel I8700" / "Intel I4770" / "Intel I7500"` 等把 CPU 型号误当网卡的 68 条清空；`RTL8125`→`Realtek RTL8125 (2.5GbE)`、`I225`→`Intel I225-V (2.5GbE)` 等统一写法；≥3 个网卡的堆叠清空。
+5. **WiFi**：`"Intel; Intel WiFi"` / `"Broadcom; Intel; Intel WiFi"` 等无意义组合（82 条）清空；`Broadcom`→`Broadcom (AirPortBrcmNIC)`，`BCM34360`→`BCM94360CD`。
+6. **独显**：36 条厂商写错（`NVIDIA` + RX 580/590/6600/6750GRE 等）改为 `AMD`；`RX580`→`RX 580`、`RX 550 Lexa`→`RX 550`、`GIGABYTE RX6650XT GAMING OC`→`RX 6650 XT`；`Ellesmere HDMI Audio [...]`、`Navi 10 [...]` 这类 PCI 描述无法确定型号 → 留空；`Radeon RX Vega 7` 属于 APU 核显 → 移到 `igpu`。
+7. **输入设备**：桌面 `input_type: "mouse"`，笔记本 32 条 `"touchpad"`（原来是清一色 `"mouse+touchpad"`）。
+8. **`macOS` 字段**（原来 519 条全空）按平台/核显/独显上限补齐：
+   - Intel 2 代 → High Sierra；3/4/5 代 → Big Sur；6 代 → Monterey；7 代 → Ventura；8/9 代 → Sequoia；10~13 代 → Tahoe。
+   - AMD Zen1~Zen5（桌面）→ Tahoe。
+   - NVIDIA：Kepler（GTX 6xx/7xx）→ Big Sur；Maxwell/Pascal（GTX 9xx/10xx）→ High Sierra；RTX/MX → 留空。
+   - 笔记本按核显：HD 3000→High Sierra、HD 4000/4400/4600→Big Sur、HD 5xx0→Monterey、HD/UHD 6xx0→Sequoia；AMD APU 笔记本留空。
+9. **结构**：31 条板型按「芯片组→插槽」和「型号前缀→厂商」移到正确的 `generation/vendor`（如 Z370 从 AMD Zen+ 移到 Intel 8-9th、ASUS 板从 ASRock 分组移出）；13 条因目标位置已有同名板而跳过，避免覆盖。
+10. **新增 6 条真实 EFI**（GitHub，2026-10~11 更新，含 `AMD Zen5 (Ryzen 9000, AM5)` 新分组）：
+    - `Gigabyte-Z790-AERO-G` — i9-13900K / W6600 / ALC1220 / I225 / AX211
+    - `ASUS-ROG-STRIX-B760-I-GAMING-WIFI` — i7-13700K / RX 7900 XT（Vermilion RDNA3 驱动）/ ALC1220(S1220A) / I226 / AX211
+    - `MSI-B760M-BOMBER-DDR4` — i5-13400F / RX 6650 XT / ALC897 / RTL8125
+    - `Gigabyte-B650M-D3HP` — R9 7950X / RX 6650 XT / ALC897 / RTL8125
+    - `ASRock-B650M-PG-Riptide` — R5 7600X / WX 7100 / ALC897 / RTL8125 / AX210
+    - `COLORFIRE-B650M` — R9 9900X / RX 7800 XT / ALC897 / RTL8125B / AX200
+    原件已归档到 `efidata/<category>/`，`efidata.json` 里 `type: "github"`，`addr` 为仓库名，可复查。
+
+### 仍未解决（下一轮重点）
+
+- **379 条 `cpu` 为空**：老数据里只有 147 条 3500X 污染值 + 少量真实值，其余从无来源；只有约 50 条能从真实 plist 文件名唯一确定 CPU。
+- **321 条 `audio_model` 为空**：堆叠值被清空后没有可靠 codec 来源，需要按主板官网规格逐条补。
+- **重复板型**：同一型号仍分布在多个 generation（如 `ASRock-Z370-Pro4` 有 7 条），因为 DB 唯一键含 generation，历史上每条 EFI 都单独成行；要合并需先决定保留哪份 config。
+- **`vendorCode` 仍是文件名噪声**：出现 `UNK`/`UNKN`/`DATA`/`12MB`/`AUDI`/`CACH` 等，语义上是「板型系列码」而非厂商码，暂未重构。
+- **363 条没有匹配到真实 plist**，Conf 只能保留原有可信字段或留空。
+
+> 新增数据时必须保持：`Conf` 放在板型对象首位，字段顺序固定 18 项；SMBIOS 只保留 `SystemProductName` 等非隐私字段，**绝不能把 `MLB`/`SystemSerialNumber`/`SystemUUID`/`ROM` 写进仓库**。
+
+---
+
 ## 8. 给未来 AI 的最后一句话
 
 用户要的是**准确性**，不是速度。每填一个字段，问自己：「这个值是我在真实 plist 里看到的，还是我猜的？」

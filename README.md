@@ -1,6 +1,6 @@
 # Hackintosh EFI Collection
 
-> 自动化采集的黑苹果 EFI/config.plist 数据库，覆盖 Intel 2~13 代、AMD Zen1~Zen4、主流笔记本平台，来源包括 GitHub 开源社区与本地共享资源。
+> 自动化采集的黑苹果 EFI/config.plist 数据库，覆盖 Intel 2~14 代、AMD Zen1~Zen5、主流笔记本平台，来源包括 GitHub 开源社区与本地共享资源。
 
 ---
 
@@ -8,7 +8,7 @@
 
 ```
 HackintoshUI/
-├── EFI-Collection/               # 1219 个 config.plist（41个分类目录）
+├── EFI-Collection/               # 1225 个 config.plist（42个分类目录）
 ├── EFIData/                      # 本地 EFI 压缩包原始资源（324个压缩包）
 ├── Intel-iGPU-FrameBuffer.json   # Intel 2~10代核显 FrameBuffer 参数（202款CPU）
 ├── EFI-Database.json             # EFI 数据库索引（plist→源地址映射）
@@ -31,11 +31,11 @@ HackintoshUI/
 | 平台 | 文件数 | 分类数 |
 
 |------|--------|--------|
-| Intel | 694 | 25 |
+| Intel | 697 | 25 |
 | Laptop | 295 | 6 |
-| AMD | 174 | 5 |
+| AMD | 177 | 6 |
 | GPU | 56 | 5 |
-| **合计** | **1,219** | **41** |
+| **合计** | **1225** | **42** |
 
 ### 来源分布
 
